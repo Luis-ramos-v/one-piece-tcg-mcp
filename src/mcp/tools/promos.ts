@@ -2,6 +2,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { runOptcg } from "./helpers.js";
 import type { ToolContext } from "./context.js";
+import { FILTERED_QUERY_HINT } from "./queryHints.js";
 
 const DOC_LINK = "https://optcgapi.com/documentation";
 
@@ -29,7 +30,7 @@ export function registerOptcgPromosTools(
   server.registerTool(
     "optcg_promos_search_filtered",
     {
-      description: `Filtered promo cards. Pass query key/values per ${DOC_LINK}.`,
+      description: `Filtered promo cards (GET /api/promos/filtered/). ${FILTERED_QUERY_HINT} See ${DOC_LINK}.`,
       inputSchema: optionalQuery,
     },
     async ({ query }) =>

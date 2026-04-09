@@ -2,6 +2,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { runOptcg } from "./helpers.js";
 import type { ToolContext } from "./context.js";
+import { FILTERED_QUERY_HINT } from "./queryHints.js";
 
 const DOC_LINK = "https://optcgapi.com/documentation";
 
@@ -69,7 +70,7 @@ export function registerOptcgSetsTools(
   server.registerTool(
     "optcg_sets_search_filtered",
     {
-      description: `Filtered set cards. Pass API query parameters as key/value strings (see ${DOC_LINK} dropdown for this route).`,
+      description: `Filtered set cards (GET /api/sets/filtered/). Requires at least one filter param per API rules. ${FILTERED_QUERY_HINT} See ${DOC_LINK}.`,
       inputSchema: optionalQuery,
     },
     async ({ query }) =>

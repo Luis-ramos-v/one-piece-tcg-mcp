@@ -2,6 +2,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { runOptcg } from "./helpers.js";
 import type { ToolContext } from "./context.js";
+import { FILTERED_QUERY_HINT } from "./queryHints.js";
 
 const DOC_LINK = "https://optcgapi.com/documentation";
 
@@ -66,7 +67,7 @@ export function registerOptcgDecksTools(
   server.registerTool(
     "optcg_decks_search_filtered",
     {
-      description: `Filtered starter-deck cards. Pass query key/values per ${DOC_LINK}.`,
+      description: `Filtered starter-deck cards (GET /api/decks/filtered/). ${FILTERED_QUERY_HINT} See ${DOC_LINK}.`,
       inputSchema: optionalQuery,
     },
     async ({ query }) =>

@@ -2,6 +2,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { runOptcg } from "./helpers.js";
 import type { ToolContext } from "./context.js";
+import { FILTERED_QUERY_HINT } from "./queryHints.js";
 
 const DOC_LINK = "https://optcgapi.com/documentation";
 
@@ -26,7 +27,7 @@ export function registerOptcgDonTools(
   server.registerTool(
     "optcg_don_search_filtered",
     {
-      description: `Filtered Don!! cards. Pass query key/values per ${DOC_LINK}.`,
+      description: `Filtered Don!! cards (GET /api/don/filtered/). ${FILTERED_QUERY_HINT} See ${DOC_LINK}.`,
       inputSchema: optionalQuery,
     },
     async ({ query }) =>

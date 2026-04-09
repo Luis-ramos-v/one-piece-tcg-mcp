@@ -82,6 +82,8 @@ Set these in the environment of the process that launches `node` (Cursor/MCP hos
 
 Tools that map to **filtered** or **twoweeks** API routes accept an optional **`query`** object: string keys and string values, forwarded as URL query parameters. Exact parameter names are defined by the [OPTCG API documentation](https://optcgapi.com/documentation) for each route.
 
+**Filtered searches:** URL query keys are **not** always the same as field names in JSON card objects. In particular, use **`color`** (e.g. `Black`, `Red`) for color filters—**not** `card_color` (that name appears on responses but is ignored as a query key). Example: `{ "color": "Black", "card_type": "Leader" }`. The `/api/sets/filtered/` endpoint also requires at least one filter parameter; invalid combinations may return an error object instead of an array.
+
 For deeper design notes (layering, endpoint map, caching ideas), see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Development
